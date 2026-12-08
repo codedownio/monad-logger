@@ -51,3 +51,13 @@ library:
     - template-haskell
   - condition: flag(template_haskell)
     cpp-options: -DWITH_TEMPLATE_HASKELL
+
+tests:
+  stack-usage:
+    main: Main.hs
+    source-dirs: test
+    ghc-options:
+    - -rtsopts
+    - -with-rtsopts=-K1m
+    dependencies:
+    - monad-logger
